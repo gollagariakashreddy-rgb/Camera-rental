@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SD Digitals - Camera Rental Operations Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #161c2d;
+      --bg-tertiary: #1f293d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      --accent-success: #10b981;
+      --accent-warning: #f59e0b;
+      --accent-danger: #ef4444;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header Nav */
+    header {
+      background-color: rgba(22, 28, 45, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-primary), #a855f7);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .logo-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 1.2rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grid Layouts */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Stats Card */
+    .stat-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .stat-info h3 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-icon {
+      background-color: rgba(99, 102, 241, 0.1);
+      color: var(--accent-primary);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    /* Dashboard Columns */
+    .dashboard-columns {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Alerts Panel */
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .alert-item {
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .alert-item.overdue {
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .alert-item.handover_required {
+      background-color: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    /* Table styles */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-pending { background-color: rgba(245, 158, 11, 0.15); color: var(--accent-warning); }
+    .badge-approved { background-color: rgba(99, 102, 241, 0.15); color: var(--accent-primary); }
+    .badge-active { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-success); }
+    .badge-completed { background-color: rgba(255, 255, 255, 0.1); color: var(--text-main); }
+    .badge-cancelled { background-color: rgba(239, 68, 68, 0.15); color: var(--accent-danger); }
+
+    /* Button Layouts */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--accent-primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-success { background-color: var(--accent-success); }
+    .btn-success:hover { background-color: #059669; }
+
+    .btn-danger { background-color: var(--accent-danger); }
+    .btn-danger:hover { background-color: #dc2626; }
+
+    .btn-sm {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    /* Catalog Cards */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gear-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .gear-info {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gear-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .gear-cat {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .gear-metrics {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gear-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .gear-status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-available { background-color: var(--accent-success); }
+    .dot-rented { background-color: var(--accent-primary); }
+    .dot-maintenance { background-color: var(--accent-warning); }
+
+    /* Split layout for Bookings Screen */
+    .booking-split {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      gap: 2rem;
+    }
+
+    /* Chat Bot Panel */
+    .chat-container {
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background-color: rgba(22, 28, 45, 0.4);
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .message.user {
+      background-color: var(--accent-primary);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .message.bot {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      margin-right: 0.5rem;
+    }
+
+    /* Notification Queue List */
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      padding: 0.75rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .notif-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-content {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      padding: 2rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+      background-color: var(--bg-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-badge">SD</div>
+      <div class="logo-text">
+        <h1>SD Digitals</h1>
+        <span>Camera Rental Booking System</span>
+      </div>
+    </div>
+    
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('dashboard')">Operations Dashboard</button>
+      <button class="tab-btn" onclick="switchTab('bookings-tab'); loadCatalog();">Bookings & Catalog</button>
+      <button class="tab-btn" onclick="switchTab('support')">AI FAQ Support</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    
+    <!-- 1. OPERATIONS DASHBOARD TAB -->
+    <div id="dashboard" class="tab-content active">
+      <!-- Stats Cards Row -->
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <div class="stat-info">
+            <h3>Total Revenue</h3>
+            <div id="stat-revenue" class="stat-value">₹0</div>
+          </div>
+          <div class="stat-icon">💰</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <h3>Active Bookings</h3>
+            <div id="stat-active" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon">🎥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <h3>Pending Requests</h3>
+            <div id="stat-pending" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon">⏳</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <h3>Completed Rentals</h3>
+            <div id="stat-completed" class="stat-value">0</div>
+          </div>
+          <div class="stat-icon">✅</div>
+        </div>
+      </div>
+
+      <!-- Columns Layout -->
+      <div class="dashboard-columns">
+        <!-- Main Column -->
+        <div class="left-col">
+          <!-- Active Bookings List -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Rental Records Register</div>
+              <button class="btn btn-sm btn-secondary" onclick="loadDashboard()">Refresh Data</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Equipment</th>
+                    <th>Dates</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body">
+                  <!-- Dynamically populated -->
+                  <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading records...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Column -->
+        <div class="right-col">
+          <!-- System Alerts -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="color: var(--accent-danger);">⚠️ System Action Alerts</div>
+            </div>
+            <div class="alert-list" id="alerts-container">
+              <div class="alert-item overdue" style="border: 0; background: transparent; padding: 0;">No active system alerts.</div>
+            </div>
+          </div>
+
+          <!-- Notification Log -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💬 Message Queue Log (Simulation)</div>
+            </div>
+            <div class="notif-list" id="notifications-container">
+              <!-- Dynamically populated -->
+              <div style="font-size: 0.8rem; color: var(--text-muted);">No messages queued yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. BOOKINGS & CATALOG TAB -->
+    <div id="bookings-tab" class="tab-content">
+      <div class="booking-split">
+        <!-- Input Form Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 Create Booking Request</div>
+          </div>
+          <form id="booking-form" onsubmit="submitBooking(event)">
+            <div class="form-group">
+              <label for="form-gear">Select Camera Gear *</label>
+              <select id="form-gear" required onchange="updateFormPricing()">
+                <!-- Populated via loadCatalog -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="form-name">Customer Name *</label>
+              <input type="text" id="form-name" placeholder="Enter Full Name" required>
+            </div>
+            <div class="form-group">
+              <label for="form-email">Customer Email *</label>
+              <input type="email" id="form-email" placeholder="customer@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="form-phone">Customer Phone (WhatsApp) *</label>
+              <input type="text" id="form-phone" placeholder="+919876543210" required>
+            </div>
+            <div class="form-group">
+              <label for="form-start">Start Date *</label>
+              <input type="date" id="form-start" required onchange="updateFormPricing()">
+            </div>
+            <div class="form-group">
+              <label for="form-end">End Date *</label>
+              <input type="date" id="form-end" required onchange="updateFormPricing()">
+            </div>
+
+            <!-- Estimator Panel -->
+            <div style="background-color: var(--bg-primary); border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.85rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span class="text-muted">Day Rate:</span>
+                <span id="calc-day-rate" style="font-weight: 600;">₹0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span class="text-muted">Rental Days:</span>
+                <span id="calc-days" style="font-weight: 600;">0 days</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                <span class="text-muted">Security Deposit (Refundable):</span>
+                <span id="calc-deposit" style="font-weight: 600;">₹0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding-top: 0.25rem;">
+                <span style="font-weight: 600; color: var(--accent-primary);">Estimated Total:</span>
+                <span id="calc-total" style="font-weight: 700; color: var(--accent-primary); font-size: 1rem;">₹0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Submit Booking Request</button>
+          </form>
+        </div>
+
+        <!-- Catalog & Inventory List -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📸 SD Digitals Gear Catalog</div>
+            </div>
+            <div class="catalog-grid" id="catalog-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+          
+          <!-- Quotation Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💼 Request Custom quotation</div>
+            </div>
+            <form onsubmit="submitQuotation(event)">
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label for="q-name">Name</label>
+                  <input type="text" id="q-name" required>
+                </div>
+                <div>
+                  <label for="q-email">Email</label>
+                  <input type="email" id="q-email" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="q-details">Quotation Details (Specify gear and duration)</label>
+                <textarea id="q-details" rows="2" placeholder="e.g. 2x Sony FX3, 1x RS3 Gimbal, 12 days shoot" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary">Submit Quotation Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. AI FAQ SUPPORT TAB -->
+    <div id="support" class="tab-content">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤖 AI Assistant & Handover Simulator</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5;">
+            Type queries about SD Digitals camera hire policy, deposit refunds, cancellation rules, Aadhar card validation, or picking hours to test matching confidence. Ask something else to trigger the Admin Dashboard Handover flag.
+          </p>
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-box">
+              <div class="message bot">Hello! I am the SD Digitals Rental Assistant. Ask me anything about our rental policies.</div>
+            </div>
+            <form class="chat-input-area" onsubmit="sendChatMessage(event)">
+              <input type="text" id="chat-input-text" placeholder="Type your policy question..." required autocomplete="off">
+              <button type="submit" class="btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RETURN MODAL -->
+  <div class="modal" id="return-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="font-family: var(--font-display); font-size: 1.25rem;">Log Equipment Return</h2>
+        <button onclick="closeModal('return-modal')" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.5rem;">&times;</button>
+      </div>
+      <form id="return-form" onsubmit="submitReturn(event)">
+        <input type="hidden" id="return-booking-id">
+        <div class="form-group">
+          <label>Booking ID</label>
+          <input type="text" id="return-booking-display" disabled>
+        </div>
+        <div class="form-group">
+          <label for="return-date">Return Date</label>
+          <input type="date" id="return-date" required>
+        </div>
+        <div class="form-group">
+          <label for="return-condition">Equipment Condition</label>
+          <select id="return-condition" required onchange="toggleDamageField()">
+            <option value="ok">Excellent (No Damage)</option>
+            <option value="damaged">Damaged (Fines Applied)</option>
+          </select>
+        </div>
+        <div id="damage-fields" style="display: none;">
+          <div class="form-group">
+            <label for="return-charges">Damage Fine Amount (₹)</label>
+            <input type="number" id="return-charges" value="0">
+          </div>
+          <div class="form-group">
+            <label for="return-notes">Damage Description Notes</label>
+            <textarea id="return-notes" rows="2" placeholder="e.g. Scratched lens ring, missing caps"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success" style="width: 100%;">Finalize Return & Deposit Settle</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 SD Digitals. Camera Rental Booking System Reference Implementation. Designed for Internship Evaluation.</p>
+  </footer>
+
+  <script>
+    const API_BASE = window.location.origin + '/api';
+    let gearCatalog = [];
+
+    // Navigation Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      // Highlight correct button
+      const index = tabId === 'dashboard' ? 0 : tabId === 'bookings-tab' ? 1 : 2;
+      document.querySelectorAll('.tab-btn')[index].classList.add('active');
+    }
+
+    // Modal Control
+    function showModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    function toggleDamageField() {
+      const condition = document.getElementById('return-condition').value;
+      document.getElementById('damage-fields').style.display = condition === 'damaged' ? 'block' : 'none';
+    }
+
+    // Load Catalog Details
+    async function loadCatalog() {
+      try {
+        const res = await fetch(`${API_BASE}/equipment`);
+        gearCatalog = await res.json();
+        
+        // Populate select list in form
+        const select = document.getElementById('form-gear');
+        select.innerHTML = '';
+        gearCatalog.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = `${g.name} - ₹${g.day_rate}/day`;
+          select.appendChild(opt);
+        });
+
+        // Populate Catalog grid UI
+        const grid = document.getElementById('catalog-grid');
+        grid.innerHTML = '';
+        gearCatalog.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'gear-card';
+          card.innerHTML = `
+            <div class="gear-info">
+              <div>
+                <h4 class="gear-title">${g.name}</h4>
+                <div class="gear-cat">${g.category} (Serial: ${g.serial_no})</div>
+              </div>
+              <div class="gear-metrics">
+                <span class="gear-price">₹${g.day_rate}/day</span>
+                <span class="gear-status-dot">
+                  <span class="dot dot-${g.status}"></span>
+                  ${g.status.toUpperCase()}
+                </span>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        updateFormPricing();
+      } catch (e) {
+        console.error("Error loading catalog", e);
+      }
+    }
+
+    // Dynamic pricing calculations on Form input
+    function updateFormPricing() {
+      const gearId = document.getElementById('form-gear').value;
+      const startVal = document.getElementById('form-start').value;
+      const endVal = document.getElementById('form-end').value;
+
+      const gear = gearCatalog.find(g => g.id === gearId);
+      if (!gear) return;
+
+      document.getElementById('calc-day-rate').textContent = `₹${gear.day_rate}`;
+      document.getElementById('calc-deposit').textContent = `₹${gear.deposit_amount}`;
+
+      if (startVal && endVal) {
+        const start = new Date(startVal);
+        const end = new Date(endVal);
+        const diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+        const days = diff <= 0 ? 1 : diff;
+
+        document.getElementById('calc-days').textContent = `${days} days`;
+        document.getElementById('calc-total').textContent = `₹${(days * gear.day_rate) + gear.deposit_amount} (incl. deposit)`;
+      } else {
+        document.getElementById('calc-days').textContent = `0 days`;
+        document.getElementById('calc-total').textContent = `₹${gear.deposit_amount} (deposit only)`;
+      }
+    }
+
+    // Submit Rental Booking Request
+    async function submitBooking(event) {
+      event.preventDefault();
+      const payload = {
+        equipment_id: document.getElementById('form-gear').value,
+        customer_name: document.getElementById('form-name').value,
+        customer_email: document.getElementById('form-email').value,
+        customer_phone: document.getElementById('form-phone').value,
+        start_date: document.getElementById('form-start').value,
+        end_date: document.getElementById('form-end').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/bookings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert(`Success! Booking Request Registered: ID ${data.booking.id}. Awaiting Admin Approval.`);
+          document.getElementById('booking-form').reset();
+          switchTab('dashboard');
+          loadDashboard();
+        } else {
+          alert(`Error: ${data.error}`);
+        }
+      } catch (e) {
+        alert("Failed to submit request.");
+      }
+    }
+
+    // Submit Custom Quotation
+    async function submitQuotation(event) {
+      event.preventDefault();
+      const payload = {
+        customer_name: document.getElementById('q-name').value,
+        customer_email: document.getElementById('q-email').value,
+        details: document.getElementById('q-details').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/quotations`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(`Quotation requested successfully! Estimated value: ₹${data.estimated_price}`);
+          event.target.reset();
+          loadDashboard();
+        }
+      } catch (e) {
+        alert("Failed to submit quote.");
+      }
+    }
+
+    // Load Dashboard Statistics & Records Table
+    async function loadDashboard() {
+      try {
+        // Load KPIs & Alerts
+        const dashRes = await fetch(`${API_BASE}/dashboard`);
+        const dashData = await dashRes.json();
+
+        // Render Stats
+        document.getElementById('stat-revenue').textContent = `₹${dashData.revenue.total_income}`;
+        document.getElementById('stat-active').textContent = dashData.counts.active;
+        document.getElementById('stat-pending').textContent = dashData.counts.pending;
+        document.getElementById('stat-completed').textContent = dashData.counts.completed;
+
+        // Render Alerts
+        const alertsBox = document.getElementById('alerts-container');
+        alertsBox.innerHTML = '';
+        if (dashData.alerts.length === 0) {
+          alertsBox.innerHTML = '<div class="alert-item" style="color:var(--text-muted); background:none; border:none; padding:0;">No active alerts.</div>';
+        } else {
+          dashData.alerts.forEach(a => {
+            const el = document.createElement('div');
+            el.className = `alert-item ${a.type}`;
+            el.innerHTML = `<span>⚡</span> <div>${a.message}</div>`;
+            alertsBox.appendChild(el);
+          });
+        }
+
+        // Render Notification logs
+        const notifBox = document.getElementById('notifications-container');
+        notifBox.innerHTML = '';
+        if (dashData.notifications.length === 0) {
+          notifBox.innerHTML = '<div style="color:var(--text-muted); font-size:0.8rem;">No messages sent yet.</div>';
+        } else {
+          dashData.notifications.forEach(n => {
+            const el = document.createElement('div');
+            el.className = 'notif-item';
+            const time = new Date(n.timestamp).toLocaleTimeString();
+            el.innerHTML = `
+              <div class="notif-meta">
+                <strong>[${n.channel}] to ${n.to}</strong>
+                <span>${time}</span>
+              </div>
+              <div>${n.body}</div>
+            `;
+            notifBox.appendChild(el);
+          });
+        }
+
+        // Load Bookings Table
+        const bookRes = await fetch(`${API_BASE}/bookings`);
+        const bookings = await bookRes.json();
+        
+        const tbody = document.getElementById('bookings-table-body');
+        tbody.innerHTML = '';
+
+        if (bookings.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No rental registrations found.</td></tr>';
+          return;
+        }
+
+        bookings.reverse().forEach(b => {
+          const tr = document.createElement('tr');
+          
+          let actionButtons = '';
+          if (b.status === 'pending') {
+            actionButtons = `
+              <button class="btn btn-sm" onclick="processBooking('${b.id}', 'approve')">Approve</button>
+              <button class="btn btn-sm btn-danger" onclick="processBooking('${b.id}', 'cancel')">Reject</button>
+            `;
+          } else if (b.status === 'approved') {
+            actionButtons = `
+              <button class="btn btn-sm btn-success" onclick="processBooking('${b.id}', 'checkout')">Handover (Rent)</button>
+              <button class="btn btn-sm btn-danger" onclick="processBooking('${b.id}', 'cancel')">Cancel</button>
+            `;
+          } else if (b.status === 'active') {
+            actionButtons = `
+              <button class="btn btn-sm btn-success" onclick="openReturnModal('${b.id}')">Return (Check-in)</button>
+            `;
+          } else {
+            actionButtons = `<span style="color:var(--text-muted); font-size:0.8rem;">Archive Closed</span>`;
+          }
+
+          tr.innerHTML = `
+            <td><strong>${b.id.substring(3, 8)}...</strong></td>
+            <td>${b.customer_name}<br><small style="color:var(--text-muted);">${b.customer_phone}</small></td>
+            <td>${b.equipment_name}</td>
+            <td><small>${b.start_date} to ${b.end_date}</small></td>
+            <td>₹${b.total_price}</td>
+            <td><span class="badge badge-${b.status}">${b.status}</span></td>
+            <td>${b.owner_assigned}</td>
+            <td style="display:flex; gap:0.25rem;">${actionButtons}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        console.error("Error loading dashboard register", e);
+      }
+    }
+
+    // Admin state updates
+    async function processBooking(id, action) {
+      const owner = prompt("Assign SD Digitals Staff Owner for this task:", "Admin Amit");
+      if (owner === null) return; // cancel prompt
+
+      try {
+        const res = await fetch(`${API_BASE}/bookings/${id}/process`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, owner_assigned: owner })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(`Successfully updated status: ${action.toUpperCase()}`);
+          loadDashboard();
+        } else {
+          alert(`Error: ${data.error}`);
+        }
+      } catch (e) {
+        alert("Failed to update status.");
+      }
+    }
+
+    // Return Checkout Modal
+    function openReturnModal(bookingId) {
+      document.getElementById('return-booking-id').value = bookingId;
+      document.getElementById('return-booking-display').value = bookingId;
+      document.getElementById('return-date').value = new Date().toISOString().substring(0, 10);
+      document.getElementById('return-condition').value = 'ok';
+      toggleDamageField();
+      showModal('return-modal');
+    }
+
+    // Submit return logging
+    async function submitReturn(event) {
+      event.preventDefault();
+      const payload = {
+        booking_id: document.getElementById('return-booking-id').value,
+        return_date: document.getElementById('return-date').value,
+        condition: document.getElementById('return-condition').value,
+        damage_charges: document.getElementById('return-charges').value,
+        damage_notes: document.getElementById('return-notes').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/returns`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(`Return processing complete! Refunded Deposit amount: ₹${data.return_log.deposit_refunded}`);
+          closeModal('return-modal');
+          loadDashboard();
+        } else {
+          alert(`Error: ${data.error}`);
+        }
+      } catch (e) {
+        alert("Failed to log return.");
+      }
+    }
+
+    // Chatbot query sender
+    async function sendChatMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input-text');
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Append user msg to UI
+      appendChatMessage(text, 'user');
+      input.value = '';
+
+      try {
+        const res = await fetch(`${API_BASE}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, session_id: "chat_demo" })
+        });
+        const data = await res.json();
+        
+        // Append bot reply to UI
+        appendChatMessage(data.reply, 'bot');
+        if (data.handed_over) {
+          // Refresh dashboard in background to show handover alert
+          loadDashboard();
+        }
+      } catch (e) {
+        appendChatMessage("Failed to connect to the assistant server.", 'bot');
+      }
+    }
+
+    function appendChatMessage(message, sender) {
+      const box = document.getElementById('chat-box');
+      const msg = document.createElement('div');
+      msg.className = `message ${sender}`;
+      msg.textContent = message;
+      box.appendChild(msg);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDashboard();
+      // Set default dates on booking form (today and tomorrow)
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 2);
+      
+      document.getElementById('form-start').value = today.toISOString().substring(0, 10);
+      document.getElementById('form-end').value = tomorrow.toISOString().substring(0, 10);
+    });
+  </script>
+</body>
+</html>

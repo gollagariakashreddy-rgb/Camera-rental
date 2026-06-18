@@ -1,0 +1,442 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Vijay Kumar",
+      "email": "customer@sddigitals.com",
+      "password_hash": "customer123",
+      "mobile": "9876543210",
+      "address": "Plot 45, Sector 18, Kharghar, Mumbai, Maharashtra - 410210",
+      "role": "customer",
+      "created_at": "2026-06-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Super Admin",
+      "email": "admin@sddigitals.com",
+      "password_hash": "admin123",
+      "mobile": "9999999999",
+      "address": "SD Digitals HQ, Mumbai Store, Maharashtra - 400001",
+      "role": "admin",
+      "created_at": "2026-06-01T10:00:00Z"
+    }
+  ],
+  "cameras": [
+    {
+      "id": 2,
+      "name": "Sony A7 IV",
+      "brand": "Sony",
+      "category": "Mirrorless",
+      "sensor_type": "Full-Frame",
+      "description": "The perfect hybrid digital camera. 33MP sensor, advanced real-time tracking, and beautiful 4K 60p recording.",
+      "rental_price": 2200,
+      "deposit": 9000,
+      "quantity": 8,
+      "available_qty": 8,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Sony NP-FZ100 Battery",
+        "USB Charger",
+        "Body Cap",
+        "128GB SD Card"
+      ],
+      "serial_no": "SA7IV8521"
+    },
+    {
+      "id": 5,
+      "name": "Sony ZV-E10",
+      "brand": "Sony",
+      "category": "Mirrorless",
+      "sensor_type": "APS-C",
+      "description": "Designed for creative vloggers and YouTubers. Interchangeable lenses, product showcase setting, high-quality audio recording.",
+      "rental_price": 1200,
+      "deposit": 5000,
+      "quantity": 6,
+      "available_qty": 6,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Sony NP-FW50 Battery",
+        "Wind Screen",
+        "USB-C Cable"
+      ],
+      "serial_no": "ZV10E3412"
+    },
+    {
+      "id": 1,
+      "name": "Canon EOS R5",
+      "brand": "Canon",
+      "category": "Mirrorless",
+      "sensor_type": "Full-Frame",
+      "description": "High-speed high-resolution mirrorless camera offering 45MP stills and 8K cinematic video recording.",
+      "rental_price": 2500,
+      "deposit": 10000,
+      "quantity": 5,
+      "available_qty": 4,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Canon LP-E6NH Battery",
+        "Battery Charger",
+        "Neck Strap",
+        "64GB CFexpress Card"
+      ],
+      "serial_no": "CR5A1265"
+    },
+    {
+      "id": 3,
+      "name": "Nikon Z8",
+      "brand": "Nikon",
+      "category": "Mirrorless",
+      "sensor_type": "Full-Frame",
+      "description": "Flagship performance in a compact body. 45.7MP stacked sensor, unmatched autofocus capability, and 8K internal recording.",
+      "rental_price": 2800,
+      "deposit": 11000,
+      "quantity": 4,
+      "available_qty": 3,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1502920917128-1da500764c6e?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Nikon EN-EL15c Battery",
+        "Battery Charger",
+        "64GB XQD Card"
+      ],
+      "serial_no": "NZ8B7854"
+    },
+    {
+      "id": 7,
+      "name": "Nikon Z6 II",
+      "brand": "Nikon",
+      "category": "Mirrorless",
+      "sensor_type": "Full-Frame",
+      "description": "Versatile and secure full-frame mirrorless camera for professional photography, low-light tracking, and dual card slots.",
+      "rental_price": 2000,
+      "deposit": 8000,
+      "quantity": 4,
+      "available_qty": 4,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Nikon EN-EL15c Battery",
+        "Battery Charger",
+        "Strap"
+      ],
+      "serial_no": "NZ6II8521"
+    },
+    {
+      "id": 4,
+      "name": "Fujifilm X-T5",
+      "brand": "Fujifilm",
+      "category": "Mirrorless",
+      "sensor_type": "APS-C",
+      "description": "The ultimate photographer-centric camera. X-Trans CMOS 5 HR 40.2MP sensor, classic dial controls, and superb vintage design.",
+      "rental_price": 1800,
+      "deposit": 7000,
+      "quantity": 3,
+      "available_qty": 1,
+      "status": "Low Stock",
+      "image_url": "https://images.unsplash.com/photo-1510127852285-a08b174b1ecd?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Fujifilm NP-W235 Battery",
+        "Power Adapter",
+        "Shoulder Strap"
+      ],
+      "serial_no": "FXT5L4521"
+    },
+    {
+      "id": 6,
+      "name": "Blackmagic Pocket 6K",
+      "brand": "Blackmagic",
+      "category": "Cinema",
+      "sensor_type": "Super 35",
+      "description": "Pro cinema camera for breathtaking cinematic films. 6K recording, Canon EF lens mount, high dynamic range.",
+      "rental_price": 3200,
+      "deposit": 15000,
+      "quantity": 3,
+      "available_qty": 3,
+      "status": "Available",
+      "image_url": "https://images.unsplash.com/photo-1495707902641-75cac588d2e9?q=80&w=2000&auto=format&fit=crop",
+      "accessories": [
+        "Canon LP-E6 Battery x2",
+        "Power Supply",
+        "DaVinci Resolve License"
+      ],
+      "serial_no": "BMP6K9845"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "booking_no": "BK128",
+      "user_id": 1,
+      "camera_id": 1,
+      "pickup_date": "2026-06-18",
+      "return_date": "2026-06-21",
+      "total_days": 3,
+      "pickup_location": "SD Digitals - Mumbai Store",
+      "return_location": "SD Digitals - Mumbai Store",
+      "need_tripod": true,
+      "need_battery": true,
+      "status": "Pending",
+      "payment_status": "Paid",
+      "rental_amount": 7500,
+      "addon_amount": 750,
+      "gst_amount": 1485,
+      "security_deposit": 10000,
+      "total_amount": 19735,
+      "created_at": "2026-06-11T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "booking_no": "BK127",
+      "user_id": 1,
+      "camera_id": 2,
+      "pickup_date": "2026-06-17",
+      "return_date": "2026-06-19",
+      "total_days": 2,
+      "pickup_location": "SD Digitals - Mumbai Store",
+      "return_location": "SD Digitals - Mumbai Store",
+      "need_tripod": false,
+      "need_battery": false,
+      "status": "Approved",
+      "payment_status": "Paid",
+      "rental_amount": 4400,
+      "addon_amount": 0,
+      "gst_amount": 792,
+      "security_deposit": 9000,
+      "total_amount": 14192,
+      "created_at": "2026-06-11T10:15:00Z"
+    },
+    {
+      "id": 3,
+      "booking_no": "BK126",
+      "user_id": 1,
+      "camera_id": 3,
+      "pickup_date": "2026-06-20",
+      "return_date": "2026-06-23",
+      "total_days": 3,
+      "pickup_location": "SD Digitals - Mumbai Store",
+      "return_location": "SD Digitals - Mumbai Store",
+      "need_tripod": false,
+      "need_battery": true,
+      "status": "Pending",
+      "payment_status": "Pending",
+      "rental_amount": 8400,
+      "addon_amount": 300,
+      "gst_amount": 1566,
+      "security_deposit": 11000,
+      "total_amount": 21266,
+      "created_at": "2026-06-11T09:45:00Z"
+    },
+    {
+      "id": 4,
+      "booking_no": "BK125",
+      "user_id": 1,
+      "camera_id": 7,
+      "pickup_date": "2026-06-16",
+      "return_date": "2026-06-18",
+      "total_days": 2,
+      "pickup_location": "SD Digitals - Mumbai Store",
+      "return_location": "SD Digitals - Mumbai Store",
+      "need_tripod": false,
+      "need_battery": false,
+      "status": "Returned",
+      "payment_status": "Paid",
+      "rental_amount": 4000,
+      "addon_amount": 0,
+      "gst_amount": 720,
+      "security_deposit": 8000,
+      "total_amount": 12720,
+      "created_at": "2026-06-10T09:30:00Z"
+    },
+    {
+      "id": 5,
+      "booking_no": "BK124",
+      "user_id": 1,
+      "camera_id": 2,
+      "pickup_date": "2026-06-21",
+      "return_date": "2026-06-24",
+      "total_days": 3,
+      "pickup_location": "SD Digitals - Mumbai Store",
+      "return_location": "SD Digitals - Mumbai Store",
+      "need_tripod": false,
+      "need_battery": false,
+      "status": "Approved",
+      "payment_status": "Paid",
+      "rental_amount": 6600,
+      "addon_amount": 0,
+      "gst_amount": 1188,
+      "security_deposit": 9000,
+      "total_amount": 16788,
+      "created_at": "2026-06-11T09:10:00Z"
+    }
+  ],
+  "quotations": [
+    {
+      "id": 1,
+      "quote_no": "QT001",
+      "user_id": 1,
+      "camera_id": 6,
+      "pickup_date": "2026-06-25",
+      "return_date": "2026-06-30",
+      "custom_price": 2900,
+      "estimated_amount": 14500,
+      "status": "Pending",
+      "valid_until": "2026-06-20",
+      "created_at": "2026-06-11T08:00:00Z"
+    }
+  ],
+  "returns": [
+    {
+      "id": 1,
+      "booking_id": 4,
+      "return_date": "2026-06-11T09:45:00Z",
+      "checked_by_admin_id": 2,
+      "condition_rating": "Excellent",
+      "is_damaged": false,
+      "damage_description": "",
+      "repair_cost": 0
+    }
+  ],
+  "damageReports": [
+    {
+      "id": 1,
+      "return_id": 1,
+      "camera_id": 7,
+      "damage_description": "Minor hairline scratch on camera body, cosmetic only.",
+      "repair_cost": 500,
+      "status": "Repaired",
+      "created_at": "2026-06-11T09:10:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "recipient_type": "admin",
+      "user_id": null,
+      "title": "New booking #BK128 received",
+      "message": "Customer Vijay Kumar submitted a booking request for Canon EOS R5.",
+      "is_read": false,
+      "created_at": "2026-06-11T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "recipient_type": "admin",
+      "user_id": null,
+      "title": "Booking #BK127 approved",
+      "message": "Booking #BK127 has been successfully approved for Rahul Sharma.",
+      "is_read": false,
+      "created_at": "2026-06-11T10:15:00Z"
+    },
+    {
+      "id": 3,
+      "recipient_type": "admin",
+      "user_id": null,
+      "title": "Camera returned",
+      "message": "Nikon Z6 II has been safely returned and inspected.",
+      "is_read": false,
+      "created_at": "2026-06-11T09:45:00Z"
+    },
+    {
+      "id": 4,
+      "recipient_type": "admin",
+      "user_id": null,
+      "title": "Payment received",
+      "message": "Payment of ₹12,500 received from Amit Verma.",
+      "is_read": false,
+      "created_at": "2026-06-11T09:30:00Z"
+    },
+    {
+      "id": 5,
+      "recipient_type": "admin",
+      "user_id": null,
+      "title": "Damage report added",
+      "message": "Damage report added for Canon 24-70mm Lens (Booking #BK121).",
+      "is_read": false,
+      "created_at": "2026-06-11T09:10:00Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 10,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:57:53.191Z"
+    },
+    {
+      "id": 9,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:57:35.183Z"
+    },
+    {
+      "id": 8,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:57:15.692Z"
+    },
+    {
+      "id": 7,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:57:08.040Z"
+    },
+    {
+      "id": 6,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:56:43.148Z"
+    },
+    {
+      "id": 5,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:56:03.998Z"
+    },
+    {
+      "id": 4,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:55:43.025Z"
+    },
+    {
+      "id": 3,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "LOGIN",
+      "details": "Vijay Kumar logged in successfully via open auth",
+      "created_at": "2026-06-18T12:55:41.226Z"
+    },
+    {
+      "id": 1,
+      "actor_type": "customer",
+      "actor_id": 1,
+      "action": "CREATED_BOOKING",
+      "details": "Created booking BK128 for Canon EOS R5",
+      "created_at": "2026-06-11T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "actor_type": "admin",
+      "actor_id": 2,
+      "action": "APPROVED_BOOKING",
+      "details": "Approved booking BK127 for Sony A7 IV",
+      "created_at": "2026-06-11T10:15:00Z"
+    }
+  ]
+}

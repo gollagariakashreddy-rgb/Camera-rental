@@ -1,0 +1,38 @@
+[
+  {
+    "id": "eq_01",
+    "name": "Sony FX3 Cinema Camera",
+    "category": "Camera",
+    "day_rate": 1500,
+    "deposit_amount": 5000,
+    "status": "available",
+    "serial_no": "SONYFX3-99211"
+  },
+  {
+    "id": "eq_02",
+    "name": "Canon EOS R5 Mirrorless",
+    "category": "Camera",
+    "day_rate": 1200,
+    "deposit_amount": 4000,
+    "status": "available",
+    "serial_no": "CANONR5-88124"
+  },
+  {
+    "id": "eq_03",
+    "name": "RED Komodo 6K Starter Kit",
+    "category": "Camera",
+    "day_rate": 4500,
+    "deposit_amount": 15000,
+    "status": "available",
+    "serial_no": "REDKMD-77312"
+  },
+  {
+    "id": "eq_04",
+    "name": "DJI Ronin RS3 Pro Gimbal",
+    "category": "Stabilizer",
+    "day_rate": 600,
+    "deposit_amount": 2000,
+    "status": "available",
+    "serial_no": "DJIRS3P-55411"
+  }
+]

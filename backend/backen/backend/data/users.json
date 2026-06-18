@@ -1,0 +1,18 @@
+[
+  {
+    "id": "user_admin",
+    "email": "admin@sddigitals.com",
+    "password": "sddigitals123",
+    "name": "Admin User",
+    "role": "admin",
+    "created_at": "2026-06-18T12:53:07.107Z"
+  },
+  {
+    "id": "user_customer",
+    "email": "customer@sddigitals.com",
+    "password": "sddigitals123",
+    "name": "John Customer",
+    "role": "customer",
+    "created_at": "2026-06-18T12:53:07.112Z"
+  }
+]

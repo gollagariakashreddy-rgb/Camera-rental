@@ -1,0 +1,10 @@
+{
+  "name": "Camera Rental Booking System",
+  "description": "A complete production-ready Camera Rental Booking System for SD Digitals, including customer booking workflows, real-time pricing, an admin management dashboard, equipment return modules, and an AI FAQ assistant.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
