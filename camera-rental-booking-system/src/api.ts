@@ -1,9 +1,12 @@
 import { Camera, Booking, Quotation, ReturnRecord, DamageReport, ActivityLog, AppNotification } from "./types";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
+
 export const api = {
   // Authentication
   async login(email: string, password: string) {
-    const res = await fetch("/api/auth/login", {
+    const res = await fetch(apiUrl("/api/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
@@ -16,7 +19,7 @@ export const api = {
   },
 
   async register(payload: any) {
-    const res = await fetch("/api/auth/register", {
+    const res = await fetch(apiUrl("/api/auth/register"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -29,7 +32,7 @@ export const api = {
   },
 
   async logout() {
-    return fetch("/api/auth/logout", { method: "POST" }).then(r => r.json());
+    return fetch(apiUrl("/api/auth/logout"), { method: "POST" }).then(r => r.json());
   },
 
   // Cameras
@@ -40,18 +43,18 @@ export const api = {
     if (filters?.search) params.append("search", filters.search);
     if (filters?.sortBy) params.append("sortBy", filters.sortBy);
 
-    const res = await fetch(`/api/cameras?${params.toString()}`);
+    const res = await fetch(apiUrl(`/api/cameras?${params.toString()}`));
     return res.json() as Promise<Camera[]>;
   },
 
   async getCameraById(id: number) {
-    const res = await fetch(`/api/cameras/${id}`);
+    const res = await fetch(apiUrl(`/api/cameras/${id}`));
     if (!res.ok) throw new Error("Camera not found");
     return res.json() as Promise<Camera>;
   },
 
   async createCamera(camera: any) {
-    const res = await fetch("/api/cameras", {
+    const res = await fetch(apiUrl("/api/cameras"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(camera)
@@ -61,7 +64,7 @@ export const api = {
   },
 
   async updateCamera(id: number, camera: any) {
-    const res = await fetch(`/api/cameras/${id}`, {
+    const res = await fetch(apiUrl(`/api/cameras/${id}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(camera)
@@ -71,14 +74,14 @@ export const api = {
   },
 
   async deleteCamera(id: number) {
-    const res = await fetch(`/api/cameras/${id}`, { method: "DELETE" });
+    const res = await fetch(apiUrl(`/api/cameras/${id}`), { method: "DELETE" });
     if (!res.ok) throw new Error("Failed to delete camera");
     return res.json();
   },
 
   // Bookings
   async createBooking(payload: any) {
-    const res = await fetch("/api/bookings", {
+    const res = await fetch(apiUrl("/api/bookings"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -95,17 +98,17 @@ export const api = {
     if (role) params.append("role", role);
     if (userId) params.append("user_id", userId.toString());
 
-    const res = await fetch(`/api/bookings?${params.toString()}`);
+    const res = await fetch(apiUrl(`/api/bookings?${params.toString()}`));
     return res.json() as Promise<Booking[]>;
   },
 
   async getBookingById(id: number) {
-    const res = await fetch(`/api/bookings/${id}`);
+    const res = await fetch(apiUrl(`/api/bookings/${id}`));
     return res.json() as Promise<Booking>;
   },
 
   async updateBookingStatus(id: number, status: string, payment_status?: string) {
-    const res = await fetch(`/api/bookings/${id}`, {
+    const res = await fetch(apiUrl(`/api/bookings/${id}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status, payment_status })
@@ -115,14 +118,14 @@ export const api = {
   },
 
   async deleteBooking(id: number) {
-    const res = await fetch(`/api/bookings/${id}`, { method: "DELETE" });
+    const res = await fetch(apiUrl(`/api/bookings/${id}`), { method: "DELETE" });
     if (!res.ok) throw new Error("Failed to delete booking");
     return res.json();
   },
 
   // Quotations
   async requestQuotation(payload: any) {
-    const res = await fetch("/api/quotations", {
+    const res = await fetch(apiUrl("/api/quotations"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -131,12 +134,12 @@ export const api = {
   },
 
   async getQuotations() {
-    const res = await fetch("/api/quotations");
+    const res = await fetch(apiUrl("/api/quotations"));
     return res.json() as Promise<Quotation[]>;
   },
 
   async updateQuotation(id: number, payload: any) {
-    const res = await fetch(`/api/quotations/${id}`, {
+    const res = await fetch(apiUrl(`/api/quotations/${id}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -146,7 +149,7 @@ export const api = {
 
   // Returns / Damage Reports
   async submitReturn(payload: any) {
-    const res = await fetch("/api/returns", {
+    const res = await fetch(apiUrl("/api/returns"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -156,12 +159,12 @@ export const api = {
   },
 
   async getDamageReports() {
-    const res = await fetch("/api/damage-reports");
+    const res = await fetch(apiUrl("/api/damage-reports"));
     return res.json() as Promise<DamageReport[]>;
   },
 
   async updateDamageReport(id: number, payload: any) {
-    const res = await fetch(`/api/damage-reports/${id}`, {
+    const res = await fetch(apiUrl(`/api/damage-reports/${id}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -171,12 +174,12 @@ export const api = {
 
   // Reports / Analytics
   async getRevenueReport() {
-    const res = await fetch("/api/reports/revenue");
+    const res = await fetch(apiUrl("/api/reports/revenue"));
     return res.json() as Promise<{ totalRevenue: number; chartData: { date: string; amount: number }[] }>;
   },
 
   async getBookingsReport() {
-    const res = await fetch("/api/reports/bookings");
+    const res = await fetch(apiUrl("/api/reports/bookings"));
     return res.json() as Promise<{
       total: number;
       pending: number;
@@ -188,27 +191,27 @@ export const api = {
   },
 
   async getCustomersReport() {
-    const res = await fetch("/api/reports/customers");
+    const res = await fetch(apiUrl("/api/reports/customers"));
     return res.json() as Promise<any[]>;
   },
 
   async getActivityLogs() {
-    const res = await fetch("/api/activity-logs");
+    const res = await fetch(apiUrl("/api/activity-logs"));
     return res.json() as Promise<ActivityLog[]>;
   },
 
   async getNotifications() {
-    const res = await fetch("/api/notifications");
+    const res = await fetch(apiUrl("/api/notifications"));
     return res.json() as Promise<AppNotification[]>;
   },
 
   async markNotificationsRead() {
-    return fetch("/api/notifications/read", { method: "POST" });
+    return fetch(apiUrl("/api/notifications/read"), { method: "POST" });
   },
 
   // AI Assistant Chatbot
   async askBot(question: string) {
-    const res = await fetch("/api/faq", {
+    const res = await fetch(apiUrl("/api/faq"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question })
@@ -219,13 +222,13 @@ export const api = {
 
   // Database Diagnostics and System Reset functions
   async clearBookingsData() {
-    const res = await fetch("/api/db/clear-bookings", { method: "POST" });
+    const res = await fetch(apiUrl("/api/db/clear-bookings"), { method: "POST" });
     if (!res.ok) throw new Error("Failed to clear bookings database");
     return res.json() as Promise<{ success: boolean; message: string }>;
   },
 
   async resetDatabase() {
-    const res = await fetch("/api/db/reset", { method: "POST" });
+    const res = await fetch(apiUrl("/api/db/reset"), { method: "POST" });
     if (!res.ok) throw new Error("Failed to reset database");
     return res.json() as Promise<{ success: boolean; message: string }>;
   }

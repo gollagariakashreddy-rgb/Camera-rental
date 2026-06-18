@@ -1,9 +1,9 @@
 import express from "express";
 import path from "path";
+import "dotenv/config";
 import { createServer as createViteServer } from "vite";
 import { dbInstance } from "./src/db/jsonDb.js";
 import { GoogleGenAI } from "@google/genai";
-import http from "http";
 
 // Initialize Gemini SDK if API key is present, following System Guidelines
 let ai: GoogleGenAI | null = null;
@@ -37,45 +37,21 @@ SD Digitals Camera Rental Services FAQ Information:
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json());
 
-  // Proxy middleware to forward API requests to backend server
-  app.use("/api/auth", (req, res) => {
-    const fullPath = `/api/auth${req.path}`;
-    const options = {
-      hostname: "localhost",
-      port: 5000,
-      path: fullPath,
-      method: req.method,
-      headers: {
-        "Content-Type": "application/json",
-        ...req.headers
-      }
-    };
+  app.use((req, res, next) => {
+    const allowedOrigin = process.env.CORS_ORIGIN || process.env.APP_URL || "*";
+    res.header("Access-Control-Allow-Origin", allowedOrigin);
+    res.header("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
+    res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
 
-    const proxyReq = http.request(options, (proxyRes) => {
-      let data = "";
-      proxyRes.on("data", chunk => data += chunk);
-      proxyRes.on("end", () => {
-        res.statusCode = proxyRes.statusCode || 200;
-        Object.keys(proxyRes.headers).forEach(key => {
-          res.setHeader(key, proxyRes.headers[key]);
-        });
-        res.end(data);
-      });
-    });
-
-    proxyReq.on("error", (error) => {
-      console.error("Proxy error:", error);
-      res.status(500).json({ error: "Backend server error" });
-    });
-
-    if (req.body && Object.keys(req.body).length > 0) {
-      proxyReq.write(JSON.stringify(req.body));
+    if (req.method === "OPTIONS") {
+      return res.sendStatus(204);
     }
-    proxyReq.end();
+
+    next();
   });
 
   // 1. AUTHENTICATION APIs
