@@ -1,7 +1,7 @@
 {
-  "installCommand": "cd camera-rental-booking-system && npm install",
-  "buildCommand": "cd camera-rental-booking-system && npm run build:client",
-  "outputDirectory": "camera-rental-booking-system/dist",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build:client",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
